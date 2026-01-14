@@ -10,9 +10,10 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
-  // { name: "Case Studies", href: "/case-studies" }, // Hidden - coming soon
-  { name: "About", href: "/about" },
-  { name: "Contact Us", href: "/contact" },
+  { name: "How It Works", href: "/how-it-works" },
+  { name: "Results", href: "/results" },
+  { name: "Insights", href: "/insights" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -54,8 +55,11 @@ export function Navbar() {
               asChild
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
-              <Link href="/contact" aria-label="Book a Discovery Sprint with L3 Strategy Partners">
-                Book a Discovery Sprint
+              <Link
+                href="/contact?intent=recovery-estimate"
+                aria-label="Get a Recovery Estimate"
+              >
+                Get a Recovery Estimate
               </Link>
             </Button>
           </div>
@@ -91,8 +95,11 @@ export function Navbar() {
                     asChild
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                   >
-                    <Link href="/contact" onClick={() => setIsOpen(false)}>
-                      Book a Discovery Sprint
+                    <Link
+                      href="/contact?intent=recovery-estimate"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Get a Recovery Estimate
                     </Link>
                   </Button>
                 </div>

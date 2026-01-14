@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "L3 Strategy Partners | Product Management-as-a-Service (PMaaS)",
-  description: "L3 delivers PM-as-a-Service (PMaaS): Discovery, roadmap, and delivery run by experienced Principal, Senior, and Associate PMs. Validate faster, build smarter, scale confidently.",
-  keywords: ["Product Management", "PMaaS", "Product Strategy", "Startup PM", "Product Roadmap", "Discovery Sprint", "PM Pod"],
+  title: "Spend Recovery Services | L3 Strategy Partners",
+  description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
+  keywords: ["Spend Recovery Services", "AP Recovery", "SaaS Spend", "Telecom Recovery", "Freight Recovery", "Contract Compliance"],
   openGraph: {
-    title: "L3 Strategy Partners | Product Management-as-a-Service (PMaaS)",
-    description: "L3 delivers PM-as-a-Service (PMaaS): Discovery, roadmap, and delivery run by experienced Principal, Senior, and Associate PMs. Validate faster, build smarter, scale confidently.",
+    title: "Spend Recovery Services | L3 Strategy Partners",
+    description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
   },
   twitter: {
-    title: "L3 Strategy Partners | Product Management-as-a-Service (PMaaS)",
-    description: "L3 delivers PM-as-a-Service (PMaaS): Discovery, roadmap, and delivery run by experienced Principal, Senior, and Associate PMs. Validate faster, build smarter, scale confidently.",
+    title: "Spend Recovery Services | L3 Strategy Partners",
+    description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
   },
 };
 

@@ -3,18 +3,17 @@ import { Button } from "@/components/ui/button";
 
 const footerLinks = {
   "Services": [
-    { name: "Discovery Sprint", href: "/services#discovery-sprint" },
-    { name: "The PM Pod", href: "/services#pm-pod" },
-    { name: "Delivery & Sprint Operations", href: "/services#delivery-operations" },
-    { name: "Product Analytics & Metrics", href: "/services#product-analytics" },
-    { name: "Go-to-Market Alignment", href: "/services#go-to-market" },
-    { name: "Scaling & Org Design", href: "/services#scaling-org-design" },
+    { name: "AP Recovery", href: "/services/ap-recovery" },
+    { name: "SaaS + Cloud Spend Recovery", href: "/services/saas-cloud" },
+    { name: "Telecom Recovery", href: "/services/telecom" },
+    { name: "Freight and Parcel Recovery", href: "/services/freight-parcel" },
+    { name: "Contract Compliance Reviews", href: "/services/contract-compliance" },
   ],
   "Company": [
-    { name: "About Us", href: "/about" },
-    { name: "Case Studies", href: "/case-studies" },
+    { name: "How It Works", href: "/how-it-works" },
+    { name: "Results", href: "/results" },
+    { name: "Insights", href: "/insights" },
     { name: "Contact", href: "/contact" },
-    { name: "Careers", href: "#" },
   ],
 };
 
@@ -29,14 +28,14 @@ export function Footer() {
               L3
             </Link>
             <p className="text-muted mb-6 text-sm">
-              Build the right product, faster.
+              Spend recovery specialists for finance teams.
             </p>
             <Button 
               asChild
               size="sm"
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
-              <Link href="/contact">Get Started</Link>
+              <Link href="/contact?intent=recovery-estimate">Get a Recovery Estimate</Link>
             </Button>
           </div>
 

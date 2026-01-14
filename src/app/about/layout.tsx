@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About L3 Strategy Partners | PM-as-a-Service (PMaaS)",
-  description: "Meet L3's product leaders. We deliver PM-as-a-Service: discovery, roadmap, and delivery run by Principal, Senior, and Associate PMs.",
-  keywords: ["Product Management", "PMaaS", "Product Strategy", "Team", "About", "Product Leaders"],
+  title: "About L3 Strategy Partners | Spend Recovery",
+  description: "Houston-based spend recovery specialists serving finance teams nationwide.",
+  keywords: ["Spend Recovery", "About", "Finance", "AP Recovery"],
   openGraph: {
-    title: "About L3 Strategy Partners | PM-as-a-Service (PMaaS)",
-    description: "Meet L3's product leaders. We deliver PM-as-a-Service: discovery, roadmap, and delivery run by Principal, Senior, and Associate PMs.",
+    title: "About L3 Strategy Partners | Spend Recovery",
+    description: "Houston-based spend recovery specialists serving finance teams nationwide.",
   },
   twitter: {
-    title: "About L3 Strategy Partners | PM-as-a-Service (PMaaS)",
-    description: "Meet L3's product leaders. We deliver PM-as-a-Service: discovery, roadmap, and delivery run by Principal, Senior, and Associate PMs.",
+    title: "About L3 Strategy Partners | Spend Recovery",
+    description: "Houston-based spend recovery specialists serving finance teams nationwide.",
   },
 };
 

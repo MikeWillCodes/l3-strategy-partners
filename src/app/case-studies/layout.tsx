@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "L3 Case Studies | Coming Soon",
-  description: "Request examples of PM-as-a-Service (PMaaS) work relevant to your stage and domain.",
+  title: "Results | L3 Strategy Partners",
+  description: "Anonymized spend recovery examples and findings.",
   robots: "noindex, nofollow",
 };
 

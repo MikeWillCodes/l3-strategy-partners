@@ -1,61 +1,61 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, Target, Rocket, CheckCircle, ArrowRight } from "lucide-react";
+import { Database, ScanSearch, RefreshCw, CheckCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const steps = [
   {
-    id: "discovery",
+    id: "data-pull",
     step: "01",
-    title: "Discovery Sprint", 
-    subtitle: "Week 1–2",
-    icon: Search,
-    description: "Problem framing, success metrics, risks, 90-day plan",
+    title: "Data pull",
+    subtitle: "Minimal exports",
+    icon: Database,
+    description: "We use targeted exports from your ERP (Enterprise Resource Planning) system, AP (Accounts Payable) ledger, and vendor portals.",
     deliverables: [
-      "Problem framing",
-      "Success metrics",
-      "Risks",
-      "90-day plan"
+      "Required data checklist",
+      "Secure transfer setup",
+      "Sampling and validation",
+      "Timeline and owners"
     ],
-    kpis: "Decision confidence, time-to-plan",
-    cta: "Begin Discovery",
-    ctaLink: "/contact"
+    kpis: "Days to data readiness, completeness rate",
+    cta: "Get a Recovery Estimate",
+    ctaLink: "/contact?intent=recovery-estimate"
   },
   {
-    id: "strategy",
-    step: "02", 
-    title: "Define & Roadmap",
-    subtitle: "Weeks 3–4",
-    icon: Target,
-    description: "User stories, PRDs, backlog, roadmap",
+    id: "analysis",
+    step: "02",
+    title: "Recovery analysis",
+    subtitle: "Quantify and prioritize",
+    icon: ScanSearch,
+    description: "We identify duplicates, pricing errors, unused subscriptions, and missed credits across PO (Purchase Order) and contract terms.",
     deliverables: [
-      "User stories",
-      "PRDs",
-      "Backlog",
-      "Roadmap"
+      "Findings summary",
+      "Recovery forecast",
+      "Prioritized claim list",
+      "Evidence pack"
     ],
-    kpis: "Backlog readiness %, roadmap confidence",
-    cta: "Plan My Roadmap", 
-    ctaLink: "/contact"
+    kpis: "Potential recovery by category, claim readiness",
+    cta: "See How It Works",
+    ctaLink: "/contact?intent=how-it-works"
   },
   {
-    id: "implementation",
+    id: "execution",
     step: "03",
-    title: "Execute & Learn",
-    subtitle: "Weeks 5+", 
-    icon: Rocket,
-    description: "Sprints/releases, dashboards, experiments, retrospectives",
+    title: "Recovery execution",
+    subtitle: "Disputes and credits",
+    icon: RefreshCw,
+    description: "We manage disputes, secure credits and refunds, and help install controls to prevent repeat leakage.",
     deliverables: [
-      "Sprints/releases",
-      "Dashboards",
-      "Experiments",
-      "Retrospectives"
+      "Vendor outreach",
+      "Credit and refund tracking",
+      "AP adjustments",
+      "Control recommendations"
     ],
-    kpis: "On-time delivery %, activation rate, time-to-first-value",
-    cta: "Launch With L3",
-    ctaLink: "/contact"
+    kpis: "Recovered cash, cycle time to credit",
+    cta: "Start Recovery",
+    ctaLink: "/contact?intent=recovery-estimate"
   }
 ];
 

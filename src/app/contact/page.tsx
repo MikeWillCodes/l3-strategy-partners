@@ -30,8 +30,8 @@ export default function ContactPage() {
               transition={{ duration: 0.5 }}
               className="text-page-hero mb-6"
             >
-              Connect with{" "}
-              <span className="text-gradient">L3</span>
+              Get a{" "}
+              <span className="text-gradient">Recovery Estimate</span>
             </motion.h1>
             
             <motion.p
@@ -40,7 +40,7 @@ export default function ContactPage() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-xl text-muted-foreground"
             >
-              Tell us about your goals and challenges. Our team will review your request and respond within 24 hours with next steps.
+              Share a few details about your spend and data availability. We will confirm fit and respond with next steps within 24 hours.
             </motion.p>
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-section-hero mb-6 text-center">Get in Touch</h2>
+              <h2 className="text-section-hero mb-6 text-center">Recovery Intake</h2>
               <div className="mt-12">
                 <ContactForm />
               </div>
@@ -75,17 +75,17 @@ export default function ContactPage() {
             className="text-center narrow-wrapper"
           >
             <h2 className="text-section-hero mb-6">
-              Ready to Scale with Product Leadership?
+              Prefer a quick walkthrough?
             </h2>
             <p className="text-xl text-muted-foreground mb-8">
-              Join growing organizations building smarter, faster, and more resilient businesses with L3.
+              We can review your categories of interest and outline next steps in a short call.
             </p>
             <Button 
               asChild
               size="lg"
             >
-              <Link href="/contact">
-                Book a Consultation
+              <Link href="/contact?intent=how-it-works">
+                See How It Works
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
