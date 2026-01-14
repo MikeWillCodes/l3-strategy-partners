@@ -61,8 +61,9 @@ const posts = {
 
 type PostKey = keyof typeof posts;
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = posts[params.slug as PostKey];
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const post = posts[resolvedParams.slug as PostKey];
   if (!post) {
     return {};
   }
@@ -72,8 +73,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function InsightPostPage({ params }: { params: { slug: string } }) {
-  const post = posts[params.slug as PostKey];
+export default async function InsightPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const resolvedParams = await params;
+  const post = posts[resolvedParams.slug as PostKey];
   if (!post) {
     notFound();
   }

@@ -13,7 +13,7 @@ const footerLinks = {
     { name: "How It Works", href: "/how-it-works" },
     { name: "Results", href: "/results" },
     { name: "Insights", href: "/insights" },
-    { name: "Contact", href: "/contact" },
+    { name: "Contact", href: "/contact?intent=recovery-estimate" },
   ],
 };
 

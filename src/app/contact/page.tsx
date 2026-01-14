@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -57,7 +58,9 @@ export default function ContactPage() {
             >
               <h2 className="text-section-hero mb-6 text-center">Recovery Intake</h2>
               <div className="mt-12">
-                <ContactForm />
+                <Suspense fallback={<div className="text-white/70">Loading form...</div>}>
+                  <ContactForm />
+                </Suspense>
               </div>
             </motion.div>
           </div>
