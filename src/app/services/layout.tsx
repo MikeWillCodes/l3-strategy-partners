@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Spend Recovery Services | L3 Strategy Partners",
-  description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
-  keywords: ["Spend Recovery Services", "AP Recovery", "SaaS Spend", "Telecom Recovery", "Freight Recovery", "Contract Compliance"],
+  title: "Services | L3 Strategy Partners",
+  description: "IT strategy, systems architecture, cloud infrastructure, implementation, data analytics, and managed services for SMB and mid-market organizations.",
+  keywords: ["IT Services", "IT Strategy", "Cloud Infrastructure", "Systems Architecture", "Software Implementation", "Managed Services"],
   openGraph: {
-    title: "Spend Recovery Services | L3 Strategy Partners",
-    description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
+    title: "Services | L3 Strategy Partners",
+    description: "IT strategy, systems architecture, cloud infrastructure, implementation, data analytics, and managed services for SMB and mid-market organizations.",
   },
   twitter: {
-    title: "Spend Recovery Services | L3 Strategy Partners",
-    description: "AP recovery, SaaS and cloud recovery, telecom, freight and parcel, and contract compliance reviews. Results-based fee options available.",
+    title: "Services | L3 Strategy Partners",
+    description: "IT strategy, systems architecture, cloud infrastructure, implementation, data analytics, and managed services for SMB and mid-market organizations.",
   },
 };
 

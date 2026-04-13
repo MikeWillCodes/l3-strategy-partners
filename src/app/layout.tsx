@@ -11,9 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "L3 Strategy Partners | Spend Recovery Firm",
-  description: "Recover money hiding in your spend. L3 finds and recovers cash lost to billing errors, duplicate payments, contract non-compliance, and unused subscriptions.",
-  keywords: ["Spend Recovery", "AP Recovery", "SaaS Spend", "Telecom Recovery", "Freight Recovery", "Contract Compliance"],
+  title: "L3 Strategy Partners | IT Consulting & Implementation",
+  description: "IT consulting, strategy, design, and implementation. L3 Strategy Partners helps organizations architect, build, and scale technology solutions that drive real business outcomes.",
+  keywords: ["IT Consulting", "Technology Strategy", "Systems Architecture", "Cloud Infrastructure", "Software Implementation", "Digital Transformation", "Houston IT Consulting"],
   authors: [{ name: "L3 Strategy Partners" }],
   creator: "L3 Strategy Partners",
   publisher: "L3 Strategy Partners",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "L3 Strategy Partners",
-    title: "L3 Strategy Partners | Spend Recovery Firm",
-    description: "Recover money hiding in your spend. L3 finds and recovers cash lost to billing errors, duplicate payments, contract non-compliance, and unused subscriptions.",
+    title: "L3 Strategy Partners | IT Consulting & Implementation",
+    description: "IT consulting, strategy, design, and implementation. L3 Strategy Partners helps organizations architect, build, and scale technology solutions that drive real business outcomes.",
     images: [
       {
         url: "/logo-1024.png",
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "L3 Strategy Partners | Spend Recovery Firm",
-    description: "Recover money hiding in your spend. L3 finds and recovers cash lost to billing errors, duplicate payments, contract non-compliance, and unused subscriptions.",
+    title: "L3 Strategy Partners | IT Consulting & Implementation",
+    description: "IT consulting, strategy, design, and implementation. L3 Strategy Partners helps organizations architect, build, and scale technology solutions that drive real business outcomes.",
     images: ["/logo-1024.png"],
   },
   manifest: "/site.webmanifest",
@@ -77,19 +77,19 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={`${inter.variable} min-h-screen relative overflow-x-hidden`}>
         {/* Background gradient orbs */}
-        <GradientOrb 
-          className="fixed top-1/4 left-1/4 w-96 h-96 opacity-30 animate-float" 
+        <GradientOrb
+          className="fixed top-1/4 left-1/4 w-96 h-96 opacity-30 animate-float"
           variant="iris"
         />
-        <GradientOrb 
-          className="fixed top-3/4 right-1/4 w-80 h-80 opacity-20 animate-float-delayed" 
+        <GradientOrb
+          className="fixed top-3/4 right-1/4 w-80 h-80 opacity-20 animate-float-delayed"
           variant="cyan"
         />
-        <GradientOrb 
-          className="fixed top-1/2 right-1/3 w-64 h-64 opacity-25 animate-float-delayed-2" 
+        <GradientOrb
+          className="fixed top-1/2 right-1/3 w-64 h-64 opacity-25 animate-float-delayed-2"
           variant="purple"
         />
-        
+
         <div className="relative z-10">
           <Navbar />
           <main>{children}</main>

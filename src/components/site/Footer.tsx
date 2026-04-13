@@ -1,19 +1,17 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 
 const footerLinks = {
   "Services": [
-    { name: "AP Recovery", href: "/services/ap-recovery" },
-    { name: "SaaS + Cloud Spend Recovery", href: "/services/saas-cloud" },
-    { name: "Telecom Recovery", href: "/services/telecom" },
-    { name: "Freight and Parcel Recovery", href: "/services/freight-parcel" },
-    { name: "Contract Compliance Reviews", href: "/services/contract-compliance" },
+    { name: "IT Strategy & Advisory", href: "/services#strategy" },
+    { name: "Systems Architecture", href: "/services#architecture" },
+    { name: "Cloud & Infrastructure", href: "/services#cloud" },
+    { name: "Implementation & Integration", href: "/services#implementation" },
+    { name: "Managed Services", href: "/services#managed" },
   ],
   "Company": [
-    { name: "How It Works", href: "/how-it-works" },
-    { name: "Results", href: "/results" },
-    { name: "Insights", href: "/insights" },
-    { name: "Contact", href: "/contact?intent=recovery-estimate" },
+    { name: "About", href: "/about" },
+    { name: "Our Approach", href: "/how-it-works" },
+    { name: "Contact", href: "/contact" },
   ],
 };
 
@@ -22,21 +20,14 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-bg/80 backdrop-blur-xl">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo and CTA */}
+          {/* Logo and tagline */}
           <div className="md:col-span-1">
             <Link href="/" className="text-2xl font-bold text-gradient mb-4 block">
               L3
             </Link>
-            <p className="text-muted mb-6 text-sm">
-              Spend recovery specialists for finance teams.
+            <p className="text-muted text-sm">
+              Technology consulting, strategy, design, and implementation.
             </p>
-            <Button 
-              asChild
-              size="sm"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
-            >
-              <Link href="/contact?intent=recovery-estimate">Get a Recovery Estimate</Link>
-            </Button>
           </div>
 
           {/* Footer Links */}
@@ -62,7 +53,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-white/80 text-sm">
-            © 2024 L3 Strategy Partners. All rights reserved.
+            &copy; {new Date().getFullYear()} L3 Strategy Partners. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="#" className="text-white/85 hover:text-white transition-colors text-sm">
@@ -70,9 +61,6 @@ export function Footer() {
             </Link>
             <Link href="#" className="text-white/85 hover:text-white transition-colors text-sm">
               Terms of Service
-            </Link>
-            <Link href="#" className="text-white/85 hover:text-white transition-colors text-sm">
-              Security
             </Link>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How It Works | L3 Strategy Partners",
-  description: "Three-step spend recovery process with minimal lift for finance teams.",
+  title: "Our Approach | L3 Strategy Partners",
+  description: "Four-phase approach to IT consulting — from discovery and assessment through implementation and ongoing support.",
 };
 
 export default function HowItWorksLayout({

@@ -3,91 +3,74 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ShieldCheck, Target, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const principles = [
-  {
-    icon: Target,
-    title: "Recovery first",
-    description: "Every engagement starts with a clear recovery estimate and a prioritized claim list."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Evidence driven",
-    description: "We document each claim with data from ERP, AP, and vendor portals."
-  },
-  {
-    icon: Users,
-    title: "Low lift delivery",
-    description: "We handle analysis and vendor follow up so finance teams stay focused."
-  }
+const stats = [
+  { label: "Based in", value: "Houston, TX" },
+  { label: "Focus", value: "SMB & Mid-Market" },
+  { label: "Model", value: "Strategy \u2192 Delivery" },
 ];
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen pt-16">
+      {/* Prose Section */}
       <section className="section-spacing">
         <div className="container">
-          <div className="narrow-wrapper text-center">
+          <div className="narrow-wrapper">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-page-hero mb-6"
+              className="text-page-hero mb-10 text-center"
             >
-              Spend recovery specialists based in Houston
+              About L3 Strategy Partners
             </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-xl text-muted-foreground mb-8"
-            >
-              We help finance teams recover cash from billing errors, duplicate payments, contract non-compliance, and unused subscriptions.
-            </motion.p>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="space-y-6 text-lg text-white/85 leading-relaxed"
             >
-              <Button asChild size="lg">
-                <Link href="/contact?intent=recovery-estimate">
-                  Get a Recovery Estimate
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
+              <p>
+                L3 Strategy Partners is a Houston-based IT consulting firm that helps organizations plan, architect, and implement technology solutions. We work with SMB and mid-market companies — typically 50 to 500 employees — that have outgrown ad-hoc IT decisions but don&apos;t need a Big Four engagement.
+              </p>
+              <p>
+                We started L3 because too many organizations get sold technology they don&apos;t need by consultants who disappear after the slide deck. Strategy without implementation is shelf-ware. Implementation without strategy is rework. We do both — and we stay accountable through delivery.
+              </p>
+              <p>
+                Our team brings backgrounds in product management, systems engineering, cloud architecture, and software development. We&apos;ve built and shipped systems across healthcare, energy, manufacturing, financial services, and education. That cross-industry experience means we bring pattern recognition to your problem — not a one-size-fits-all playbook.
+              </p>
             </motion.div>
           </div>
         </div>
       </section>
 
+      {/* Stat Cards */}
       <section className="section-spacing border-y border-white/10 bg-panel/20">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <h2 className="text-section-hero mb-6">How we work</h2>
-            <p className="text-xl text-muted-foreground narrow-wrapper">
-              A direct, ROI-focused approach that keeps finance teams in control.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-12">
-            {principles.map((principle) => (
-              <div key={principle.title} className="card card-padding text-center">
-                <principle.icon className="w-8 h-8 text-primary mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-white mb-3">{principle.title}</h3>
-                <p className="text-muted-foreground">{principle.description}</p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-3xl mx-auto">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="card card-padding text-center"
+              >
+                <p className="text-sm text-white/60 uppercase tracking-widest mb-2">
+                  {stat.label}
+                </p>
+                <p className="text-xl font-semibold text-white">{stat.value}</p>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* CTA */}
       <section className="section-spacing">
         <div className="container">
           <motion.div
@@ -97,14 +80,12 @@ export default function AboutPage() {
             viewport={{ once: true }}
             className="text-center narrow-wrapper"
           >
-            <h2 className="text-section-hero mb-6">
-              Finance leaders rely on clear outcomes
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              We support CFOs, Controllers, and AP leaders with recovery-focused analysis and measured execution.
-            </p>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/contact?intent=how-it-works">See How It Works</Link>
+            <h2 className="text-section-hero mb-8">Ready to move forward?</h2>
+            <Button asChild size="lg">
+              <Link href="/contact">
+                Start a Conversation
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
             </Button>
           </motion.div>
         </div>

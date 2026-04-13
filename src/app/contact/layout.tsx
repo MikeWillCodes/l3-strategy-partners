@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact | L3 Strategy Partners",
-  description: "Request a recovery estimate and share your spend data availability.",
+  description: "Get in touch with L3 Strategy Partners. Tell us about your project or technology challenge.",
 };
 
 export default function ContactLayout({

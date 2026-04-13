@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative py-20 lg:py-32 overflow-hidden">
+    <section className="relative py-24 lg:py-40 overflow-hidden">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -21,20 +21,20 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-hero mb-6"
           >
-            Recover money hiding in your spend.
+            Technology strategy.
             <br />
-            <span className="text-gradient">L3 finds and recovers cash.</span>
+            <span className="text-gradient">Designed and delivered.</span>
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-xl lg:text-2xl text-white/85 mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            Recover money hiding in your spend. L3 finds and recovers cash lost to billing errors, duplicate payments, contract non-compliance, and unused subscriptions.
+            We help organizations plan, architect, and implement technology solutions that align with business objectives and scale with growth.
           </motion.p>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -46,9 +46,9 @@ export function Hero() {
               size="lg"
               className="relative overflow-hidden bg-cyan-600 hover:bg-amber-500 text-white font-semibold text-lg px-8 py-4 h-auto transition-all duration-300 group hover:shadow-lg hover:scale-105"
             >
-              <Link href="/contact?intent=recovery-estimate" aria-label="Get a Recovery Estimate" className="relative">
+              <Link href="/contact" aria-label="Start a Conversation" className="relative">
                 <span className="relative z-10 group-hover:underline decoration-2 underline-offset-4">
-                  Get a Recovery Estimate
+                  Start a Conversation
                 </span>
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
@@ -59,15 +59,13 @@ export function Hero() {
               variant="outline"
               className="border-white/20 hover:bg-white/5 text-white font-semibold text-lg px-8 py-4 h-auto"
             >
-              <Link href="/contact?intent=how-it-works" aria-label="See How It Works">
-                See How It Works
+              <Link href="/services" aria-label="Explore Services">
+                Explore Services
               </Link>
             </Button>
           </motion.div>
         </motion.div>
       </div>
-      
-
     </section>
   );
 }

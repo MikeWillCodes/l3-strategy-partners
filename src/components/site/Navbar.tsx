@@ -10,10 +10,9 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
-  { name: "How It Works", href: "/how-it-works" },
-  { name: "Results", href: "/results" },
-  { name: "Insights", href: "/insights" },
-  { name: "Contact", href: "/contact?intent=recovery-estimate" },
+  { name: "Approach", href: "/how-it-works" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -38,8 +37,8 @@ export function Navbar() {
                   key={item.name}
                   href={item.href}
                   className={`transition-all duration-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:underline rounded-sm px-1 py-1 ${
-                    isActive 
-                      ? "text-white border-b-2 border-primary" 
+                    isActive
+                      ? "text-white border-b-2 border-primary"
                       : "text-white/90 hover:text-white hover:underline"
                   }`}
                 >
@@ -51,15 +50,15 @@ export function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden md:flex">
-            <Button 
+            <Button
               asChild
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
             >
               <Link
-                href="/contact?intent=recovery-estimate"
-                aria-label="Get a Recovery Estimate"
+                href="/contact"
+                aria-label="Get Started"
               >
-                Get a Recovery Estimate
+                Get Started
               </Link>
             </Button>
           </div>
@@ -80,8 +79,8 @@ export function Navbar() {
                       key={item.name}
                       href={item.href}
                       className={`text-lg font-medium transition-all duration-200 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:underline rounded-sm ${
-                        isActive 
-                          ? "text-white border-l-4 border-primary pl-4" 
+                        isActive
+                          ? "text-white border-l-4 border-primary pl-4"
                           : "text-white/90 hover:text-white"
                       }`}
                       onClick={() => setIsOpen(false)}
@@ -91,15 +90,15 @@ export function Navbar() {
                   );
                 })}
                 <div className="pt-4 border-t border-white/10">
-                  <Button 
+                  <Button
                     asChild
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                   >
                     <Link
-                      href="/contact?intent=recovery-estimate"
+                      href="/contact"
                       onClick={() => setIsOpen(false)}
                     >
-                      Get a Recovery Estimate
+                      Get Started
                     </Link>
                   </Button>
                 </div>

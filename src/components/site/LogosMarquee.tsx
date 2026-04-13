@@ -2,17 +2,17 @@
 
 import { motion } from "framer-motion";
 
-const spendAreas = [
-  "Accounts Payable (AP) recovery",
-  "Software as a Service (SaaS) and cloud",
-  "Telecom circuits and mobility",
-  "Freight and parcel accessorials",
-  "Contract compliance and SLA credits",
-  "Duplicate payments and overpayments",
-  "Unused subscriptions and auto-renewals",
-  "Enterprise Resource Planning (ERP) data",
-  "Purchase Order (PO) matching",
-  "Vendor credits and disputes"
+const capabilities = [
+  "IT Strategy",
+  "Cloud Architecture",
+  "Systems Integration",
+  "Data & Analytics",
+  "Cybersecurity",
+  "Network Design",
+  "Software Implementation",
+  "Infrastructure Modernization",
+  "Digital Transformation",
+  "Managed Services",
 ];
 
 export function LogosMarquee() {
@@ -24,18 +24,18 @@ export function LogosMarquee() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center text-white/85 mb-8 font-medium text-lg"
+          className="text-center text-white/60 mb-8 font-medium text-sm uppercase tracking-widest"
         >
-          Where we find recoveries
+          Capabilities
         </motion.p>
 
         <div className="flex flex-wrap justify-center gap-3">
-          {spendAreas.map((area) => (
+          {capabilities.map((cap) => (
             <span
-              key={area}
+              key={cap}
               className="px-4 py-2 rounded-full border border-white/10 text-sm text-white/85 bg-panel/40"
             >
-              {area}
+              {cap}
             </span>
           ))}
         </div>

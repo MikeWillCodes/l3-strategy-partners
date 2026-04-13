@@ -6,50 +6,20 @@ export const runtime = "nodejs";
 
 const contactSchema = z.object({
   name: z.string().min(1),
-  title: z.string().min(1),
-  company: z.string().min(1),
   email: z.string().email(),
-  phone: z.string().min(7),
-  industry: z.string().min(1),
-  erpSystem: z.string().min(1),
-  annualSpendRange: z.string().min(1),
-  categories: z.array(z.string()).min(1),
-  dataAvailability: z.string().min(1),
-  urgentRenewals: z.string().min(1),
-  topVendors: z.string().optional(),
-  notes: z.string().optional(),
+  company: z.string().min(1),
+  phone: z.string().optional(),
+  interest: z.string().min(1),
+  message: z.string().min(1),
 });
-
-const maxAttachmentSizeBytes = 10 * 1024 * 1024;
-
-const getString = (formData: FormData, key: string) => {
-  const value = formData.get(key);
-  return typeof value === "string" ? value : "";
-};
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.formData();
-    const categories = formData.getAll("categories").map((value) => String(value)).filter(Boolean);
-    const attachment = formData.get("attachment");
+    const body = await request.json();
 
-    const validatedData = contactSchema.parse({
-      name: getString(formData, "name"),
-      title: getString(formData, "title"),
-      company: getString(formData, "company"),
-      email: getString(formData, "email"),
-      phone: getString(formData, "phone"),
-      industry: getString(formData, "industry"),
-      erpSystem: getString(formData, "erpSystem"),
-      annualSpendRange: getString(formData, "annualSpendRange"),
-      categories,
-      dataAvailability: getString(formData, "dataAvailability"),
-      urgentRenewals: getString(formData, "urgentRenewals"),
-      topVendors: getString(formData, "topVendors") || undefined,
-      notes: getString(formData, "notes") || undefined,
-    });
+    const validatedData = contactSchema.parse(body);
 
-    const recipient = process.env.CONTACT_RECIPIENT || "hello@l3strategypartners.com";
+    const recipient = process.env.CONTACT_RECIPIENT || "info@l3strategypartners.com";
     const smtpHost = process.env.SMTP_HOST;
     const smtpPort = Number(process.env.SMTP_PORT || 587);
     const smtpUser = process.env.SMTP_USER;
@@ -74,43 +44,17 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const attachmentFile =
-      attachment instanceof File && attachment.size > 0
-        ? attachment
-        : null;
-
-    const attachments = [];
-    if (attachmentFile) {
-      if (attachmentFile.size > maxAttachmentSizeBytes) {
-        return NextResponse.json(
-          { success: false, message: "Attachment exceeds 10MB limit." },
-          { status: 400 }
-        );
-      }
-      const buffer = Buffer.from(await attachmentFile.arrayBuffer());
-      attachments.push({
-        filename: attachmentFile.name,
-        content: buffer,
-        contentType: attachmentFile.type || "application/octet-stream",
-      });
-    }
-
     const internalMessage = `
-New recovery estimate request
+New inquiry from ${validatedData.company}
 
 Name: ${validatedData.name}
-Title: ${validatedData.title}
-Company: ${validatedData.company}
 Email: ${validatedData.email}
-Phone: ${validatedData.phone}
-Industry: ${validatedData.industry}
-ERP or accounting system: ${validatedData.erpSystem}
-Annual spend range: ${validatedData.annualSpendRange}
-Categories: ${validatedData.categories.join(", ")}
-Data availability: ${validatedData.dataAvailability}
-Urgent renewals in next 60 days: ${validatedData.urgentRenewals}
-Top vendors: ${validatedData.topVendors || "Not provided"}
-Notes: ${validatedData.notes || "Not provided"}
+Company: ${validatedData.company}
+Phone: ${validatedData.phone || "Not provided"}
+Area of interest: ${validatedData.interest}
+
+Message:
+${validatedData.message}
 
 Submitted at: ${new Date().toISOString()}
 User agent: ${request.headers.get("user-agent")}
@@ -120,18 +64,16 @@ IP: ${request.headers.get("x-forwarded-for") || request.headers.get("x-real-ip")
     const confirmationMessage = `
 Hi ${validatedData.name},
 
-Thanks for requesting a recovery estimate from L3 Strategy Partners. We have received your details and will respond within 24 hours with next steps.
+Thanks for reaching out to L3 Strategy Partners. We received your message and will respond within one business day.
 
-Summary of your request:
+Summary:
 Company: ${validatedData.company}
-Categories: ${validatedData.categories.join(", ")}
-Data availability: ${validatedData.dataAvailability}
-Urgent renewals: ${validatedData.urgentRenewals}
+Area of interest: ${validatedData.interest}
 
 If you need to add context, reply to this email.
 
 L3 Strategy Partners
-Spend Recovery
+Technology Consulting
     `.trim();
 
     await Promise.all([
@@ -139,43 +81,41 @@ Spend Recovery
         from: fromAddress,
         to: recipient,
         replyTo: validatedData.email,
-        subject: `Recovery Estimate Request: ${validatedData.company}`,
+        subject: `New Inquiry: ${validatedData.company} — ${validatedData.interest}`,
         text: internalMessage,
-        attachments,
       }),
       transporter.sendMail({
         from: fromAddress,
         to: validatedData.email,
-        subject: "We received your recovery estimate request",
+        subject: "We received your message — L3 Strategy Partners",
         text: confirmationMessage,
       }),
     ]);
 
     return NextResponse.json(
-      { 
-        success: true, 
-        message: "Thank you. We will respond within 24 hours." 
+      {
+        success: true,
+        message: "Message received. We'll respond within one business day.",
       },
       { status: 200 }
     );
-    
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { 
-          success: false, 
-          message: "Invalid form data", 
-          errors: error.issues 
+        {
+          success: false,
+          message: "Invalid form data",
+          errors: error.issues,
         },
         { status: 400 }
       );
     }
-    
+
     console.error("Contact form error:", error);
     return NextResponse.json(
-      { 
-        success: false, 
-        message: "An error occurred while processing your request" 
+      {
+        success: false,
+        message: "An error occurred while processing your request",
       },
       { status: 500 }
     );

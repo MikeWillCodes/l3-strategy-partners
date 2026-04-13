@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About L3 Strategy Partners | Spend Recovery",
-  description: "Houston-based spend recovery specialists serving finance teams nationwide.",
-  keywords: ["Spend Recovery", "About", "Finance", "AP Recovery"],
+  title: "About | L3 Strategy Partners",
+  description: "Houston-based IT consulting firm helping SMB and mid-market organizations plan, architect, and implement technology solutions.",
+  keywords: ["About", "IT Consulting", "Houston", "Technology Strategy"],
   openGraph: {
-    title: "About L3 Strategy Partners | Spend Recovery",
-    description: "Houston-based spend recovery specialists serving finance teams nationwide.",
+    title: "About | L3 Strategy Partners",
+    description: "Houston-based IT consulting firm helping SMB and mid-market organizations plan, architect, and implement technology solutions.",
   },
   twitter: {
-    title: "About L3 Strategy Partners | Spend Recovery",
-    description: "Houston-based spend recovery specialists serving finance teams nationwide.",
+    title: "About | L3 Strategy Partners",
+    description: "Houston-based IT consulting firm helping SMB and mid-market organizations plan, architect, and implement technology solutions.",
   },
 };
 
